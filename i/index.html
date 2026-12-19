@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A friend invited you to Radius</title>
+  <meta name="description" content="See when friends are free for coffee, plans or company.">
+  <meta property="og:title" content="A friend invited you to Radius">
+  <meta property="og:description" content="See when friends are free for coffee, plans or company.">
+  <meta property="og:image" content="https://yvanw.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <img class="icon" src="/icon.png" alt="">
+    <h1>A friend invited you to Radius</h1>
+    <p>See when friends are free for coffee, plans or company. Join, and you'll be connected to whoever invited you.</p>
+    <div class="buttons">
+      <a class="button" id="open" hidden>Open in Radius</a>
+      <a class="button quiet" data-get-app hidden>Get Radius</a>
+    </div>
+    <div class="code" id="code" hidden>
+      <p>New here? Your invite code</p>
+      <strong id="value"></strong>
+      <p>When you sign up, tap "Have an invite code?" and enter it.</p>
+      <button class="button" id="copy" type="button">Copy code</button>
+    </div>
+    <p data-early>Radius is in early testing. To get the app, ask the friend who invited you.</p>
+  </main>
+  <script src="/site.js"></script>
+  <script>
+    if (token) {
+      $("open").href = "radius://i/" + token;
+      $("open").hidden = false;
+      $("value").textContent = token;
+      $("code").hidden = false;
+      $("copy").onclick = () => navigator.clipboard.writeText(token)
+        .then(() => { $("copy").textContent = "Copied"; })
+        .catch(() => { $("copy").textContent = "Press and hold the code to copy it"; });
+    }
+  </script>
+</body>
+</html>
